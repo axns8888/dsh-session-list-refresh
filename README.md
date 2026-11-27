@@ -4,6 +4,12 @@
 
 **当前版本：`0.1.0`。** 支持接口限定为 DSH `0.2.2-rc.5`。自动测试与隔离真实宿主/客户端测试不等于 Electron 实际窗口验收；安装、激活和窗口效果分别记录。
 
+## 使用指南与窗口验收
+
+- [其他 PC 快速安装、升级与配置](docs/MULTI-PC-USAGE.zh-CN.md)：含可复制核验命令、自测步骤及项目分组恢复方法。
+- [0.1.0 最终窗口验收](docs/FINAL-WINDOW-ACCEPTANCE.zh-CN.md)：2026-11-27 正式 npm 源安装后，外部连续追加 A/B，实际窗口自动更新时间和排序，用户已确认效果。
+- [窗口变化对照 HTML](docs/FINAL-WINDOW-COMPARISON.zh-CN.html)：与 `docs/images/` 一起下载后在浏览器打开，查看三阶段裁剪证据。仓库网页可直接阅读上面的 Markdown 验收记录。
+
 ## 安装
 
 在 DSH Desktop 侧栏打开 **插件 → 添加插件**。npm 精确版本经发布记录核验可下载后，优先输入：
@@ -30,7 +36,7 @@ npm 与 GitHub Release 是独立渠道，以各自实际发布/下载结果为�
 
 ## 更新、停用与卸载
 
-通过插件页更新到精确版本；归档源没有 registry 版本列表时，按应用支持流程卸载旧版后安装新归档。关闭插件停止轮询，卸载移除包及注册，不修改原有会话。安装成功不代表当前进程已激活；不要手改已安装 JS。
+通过插件页更新到精确版本；若官方管理器提示“该插件已安装。如需升级，请卸载后重新安装”，先官方卸载，再添加 `dsh-session-list-refresh@0.1.0` 并启用。保存任务，通过“应用 → 退出”完全退出并重开；仅关闭到系统托盘不足以完成重启。关闭插件停止轮询，卸载移除包及注册，不修改原有会话。安装成功不代表当前进程已激活；不要手改已安装 JS。
 
 ## 行为与边界
 
@@ -57,4 +63,4 @@ npm pack --ignore-scripts
 
 Gitee 主仓库：https://gitee.com/sdtckj/dsh-session-list-refresh 。GitHub 镜像：https://github.com/axns8888/dsh-session-list-refresh 。只做普通快进同步，不覆盖远端独有提交。维护契约见 [维护说明](docs/MAINTENANCE.zh-CN.md)。
 
-变更版本及中文更新记录后执行检查、真实宿主验证、预构建打包和白名单/哈希审计；同一归档用于 npm latest 与 GitHub Release。核验 npm 精确版本、dist-tags、下载 integrity 和 SHA256。安装、启用、窗口验收分别实测；版本发布与测试、安装、运行时激活及实际窗口验收分别记账，未测项不记通过。\n
+变更版本及中文更新记录后执行检查、真实宿主验证、预构建打包和白名单/哈希审计；同一归档用于 npm latest 与 GitHub Release。核验 npm 精确版本、dist-tags、下载 integrity 和 SHA256。安装、启用、窗口验收分别实测；版本发布与测试、安装、运行时激活及实际窗口验收分别记账，未测项不记通过。

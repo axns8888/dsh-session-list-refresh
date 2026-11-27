@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DSH 0.1.0 最终窗口变化对照</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;color:#20242b;background:#f5f7fa;margin:0;padding:24px}main{max-width:1000px;margin:auto}section{background:white;border:1px solid #dce1e8;border-radius:12px;padding:22px;margin:20px 0}h1{line-height:1.3}h2{margin-top:0}figure{margin:16px 0}img{display:block;width:496px;max-width:100%;height:auto;image-rendering:pixelated;border:1px solid #ddd}figcaption{margin-bottom:8px}table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid #dce1e8;padding:10px}a{color:#1555b0}.note{color:#515b6a}code{overflow-wrap:anywhere}</style></head>
+<body><main><h1>DSH 会话列表自动刷新：最终窗口变化</h1><p>2026-11-27 · Asia/Shanghai（UTC+8） · 插件 <code>0.1.0</code> · DSH Desktop <code>0.2.2-rc.5</code></p>
+<p>正式 npm 源安装、启用并完全重启桌面后，由外部进程连续追加两条专用冷会话。未打开目标会话、未手动刷新，用户已确认最终效果。</p>
+<p class="note">截图只裁剪专用测试行，未重绘内容。细小文字可结合同次窗口 UIA 读数核对。基线两行位于原列表第1与第14，分别展示；未公开其间无关会话。</p>
+<section><h2>1. 追加前 · 19:12:58</h2><p>B 第1、1小时；A 第14、1天。</p><figure><figcaption>B：原列表第1行</figcaption><img src="images/final-before-b.png" alt="B 第1行、1小时"></figure><figure><figcaption>A：原列表第14行</figcaption><img src="images/final-before-a.png" alt="A 第14行、1天"></figure></section>
+<section><h2>2. 外部追加 A 后 · 19:13:28</h2><p>19:13:23.518 完成外部写入；窗口观测到 A 第1、刚刚，B 第2、1小时。</p><figure><figcaption>原列表连续第1、2行</figcaption><img src="images/final-after-a.png" alt="A 第1行刚刚，B 第2行1小时"></figure></section>
+<section><h2>3. 外部追加 B 后 · 19:14:45</h2><p>19:14:40.563 完成外部写入；窗口观测到 B 第1、刚刚，A 第2、1分钟。</p><figure><figcaption>原列表连续第1、2行</figcaption><img src="images/final-after-b.png" alt="B 第1行刚刚，A 第2行1分钟"></figure></section>
+<section><h2>验收后恢复项目分组</h2><p>单列表仅为演示排序变化使用。之后已通过“视图选项 → 按工作区”恢复原有项目分组，原项目仍在。日常使用可继续“按工作区”。</p><p>本轮模型调用为0，未修改原有用户会话。此插件负责当前宿主可见冷会话的列表刷新；不承担跨 PC 同步或隔离目录导入。</p><p><a href="MULTI-PC-USAGE.zh-CN.md">其他 PC 安装与配置</a> · <a href="FINAL-WINDOW-ACCEPTANCE.zh-CN.md">完整验收记录</a> · <a href="final-window-evidence.json">结构化读数</a></p></section>
+</main></body></html>

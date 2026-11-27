@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Shanghai",
+  "pluginVersion": "0.1.0",
+  "hostVersion": "0.2.2-rc.5",
+  "view": "单列表 / 最近更新",
+  "evidenceNote": "截图仅裁剪专用测试会话行；基线第1行和第14行分别裁剪，未拼成相邻行。文字为同次窗口UIA读数，未修改截图内的文字或顺序。",
+  "stages": [
+    {
+      "stage": "追加前",
+      "time": "2026/11/27 19:12:58",
+      "items": [
+        {
+          "position": 1,
+          "text": "[最终演示] B 排序对照 88daaa 1小时",
+          "visible": true
+        },
+        {
+          "position": 14,
+          "text": "[最终演示] A 跨日刷新 969290 1天",
+          "visible": true
+        }
+      ],
+      "images": [
+        "images/final-before-b.png",
+        "images/final-before-a.png"
+      ]
+    },
+    {
+      "stage": "外部追加 A 后",
+      "time": "2026/11/27 19:13:28",
+      "items": [
+        {
+          "position": 1,
+          "text": "[最终演示] A 跨日刷新 969290 刚刚",
+          "visible": true
+        },
+        {
+          "position": 2,
+          "text": "[最终演示] B 排序对照 88daaa 1小时",
+          "visible": true
+        }
+      ],
+      "images": [
+        "images/final-after-a.png"
+      ]
+    },
+    {
+      "stage": "外部追加 B 后",
+      "time": "2026/11/27 19:14:45",
+      "items": [
+        {
+          "position": 1,
+          "text": "[最终演示] B 排序对照 88daaa 刚刚",
+          "visible": true
+        },
+        {
+          "position": 2,
+          "text": "[最终演示] A 跨日刷新 969290 1分钟",
+          "visible": true
+        }
+      ],
+      "images": [
+        "images/final-after-b.png"
+      ]
+    }
+  ],
+  "restoredView": "按工作区",
+  "userAccepted": true
+}
