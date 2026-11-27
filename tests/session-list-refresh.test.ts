@@ -3,6 +3,12 @@ import { Context } from '@deepseek-ai/cordis'
 import { SessionListReconciler, startSessionListRefresh, apply, inject, name, type SessionCatalog } from '../src/index.js'
 
 const row = (sessionId: string, updatedAt = 1) => ({ sessionId, updatedAt, running: false, blank: false })
+function provideLiveCatalogServices(ctx: Context): void {
+  ctx.reflect.provide('sessionPersistence', { list: async () => [] }, undefined)
+  ctx.reflect.provide('sessionQuery', {}, undefined)
+  ctx.reflect.provide('sessionProjections', { summaryKeys: () => [] }, undefined)
+  ctx.reflect.provide('sessions', { get: () => ({}) }, undefined)
+}
 
 describe('desktop session list reconciliation', () => {
   it('publishes external additions, changed rows and deletions while preserving projection fields', () => {
@@ -39,6 +45,7 @@ describe('desktop receiver lifecycle', () => {
   it('mounts in Cordis, publishes host events and stops polling on unload', async () => {
     vi.useFakeTimers()
     const ctx = new Context()
+    provideLiveCatalogServices(ctx)
     const list = vi.fn().mockResolvedValue({ items: [row('external')] })
     ctx.reflect.provide('sessionController', { list }, undefined)
     const notices: unknown[] = []
@@ -63,6 +70,7 @@ describe('desktop receiver lifecycle', () => {
   it('advances existing row recency through activity events without requiring a new identity', async () => {
     vi.useFakeTimers()
     const ctx = new Context()
+    provideLiveCatalogServices(ctx)
     const yesterday = 1_700_000_000_000
     const today = yesterday + 86_400_000
     const list = vi.fn().mockResolvedValueOnce({ items: [row('existing', yesterday)] })

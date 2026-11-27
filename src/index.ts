@@ -1,4 +1,5 @@
 import type { Context } from '@deepseek-ai/cordis'
+import { createFreshCatalogReader, type CatalogHost } from './catalog.js'
 
 /** The public, passive Session Controller list result; extra projection fields are preserved. */
 export interface SessionSummary {
@@ -85,7 +86,7 @@ export function startSessionListRefresh(host: RefreshHost, intervalMs = 2_000): 
 }
 
 export const name = 'dsh-session-list-refresh'
-export const inject = ['sessionController']
+export const inject = ['sessionController', 'sessionPersistence', 'sessionQuery', 'sessionProjections', 'sessions']
 
 /**
  * Optional DESKTOP HOST receiver. Loading this only in Multica's headless
@@ -100,8 +101,17 @@ export function apply(ctx: Context): void {
     emit(event: 'api-session/removed', sessionId: string): void
     emit(event: 'api-session/activity', sessionId: string, updatedAt: number): void
   }
+  const services = ctx as unknown as {
+    sessionPersistence: CatalogHost['persistence']
+    sessionQuery: CatalogHost['query']
+    sessionProjections: CatalogHost['projections']
+    sessions: CatalogHost['sessions']
+  }
+  const read = createFreshCatalogReader({ controller: host.sessionController,
+    persistence: services.sessionPersistence, query: services.sessionQuery,
+    projections: services.sessionProjections, sessions: services.sessions })
   const dispose = startSessionListRefresh({
-    read: signal => host.sessionController.list({}, signal),
+    read,
     publish: notice => {
       if (notice.type === 'added') {
         host.emit('api-session/added', notice.summary)

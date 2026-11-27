@@ -1,15 +1,20 @@
-# Changelog
+# 更新记录
+
+## 0.1.0-rc.3
+
+- 修复冷会话控制器返回陈旧缓存时，已有会话活动时间与标题仍不更新的问题；按持久化修订通过官方只读查询重算变化的冷投影。
+- 保留可见目录与实时会话，不恢复 Agent、不写会话日志；失败保留旧目录，避免误删。
+- 新增冷摘要测试，以及独立 writer、真实持久化宿主和真实 DSH 客户端的数据层集成测试；使用隔离数据，不调用模型。
+- RC.2 实际反馈未通过；RC.3 自动和真实客户端数据层验证不代替实际 Electron 窗口验收。
 
 ## 0.1.0-rc.2
 
-- Publish `api-session/activity` alongside changed summaries so existing client rows receive `updatedAt` changes for recency sorting and date grouping.
-- Add a host lifecycle regression covering an existing identity advancing across a day boundary without duplicate activity on unchanged polls.
-- Typecheck, build and seven tests cover the patch. Actual Desktop sorting/grouping verification and cold projection cache freshness remain separate checks.
+- 除变化摘要外发布 api-session/activity，使已有客户端条目接收 updatedAt，用于时间分组和排序。
+- 增加已有会话跨日更新时间回归；当时类型检查、构建及 7 项测试通过，未证明冷缓存已刷新。
 
 ## 0.1.0-rc.1
 
-- Extract the session list receiver into an independently built DSH community plugin.
-- Reconcile external additions, changed summaries and confirmed removals through existing DSH list events.
-- Serialize reads, preserve the previous catalog on failure, retry failed publications, and cancel on unload.
-- Add Chinese/English plugin metadata, locked tooling, Windows/Ubuntu CI and a documented release/update path.
-- Compatibility: DSH 0.2.2-rc.5 host APIs inspected; automated tests and isolated persistence reproduction passed. Actual Desktop activation and window behavior remain unverified. This is a prerelease.
+- 提取为独立 DSH 社区插件，通过原生事件协调外部新增、更新与确认删除。
+- 串行读取、失败保留旧目录、失败通知重试及停用取消。
+- 增加中英文元数据、依赖锁、Windows/Ubuntu CI 和发行更新文档。
+- 接口兼容限定为 DSH 0.2.2-rc.5，预发布不等于现场验收通过。
