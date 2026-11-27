@@ -60,6 +60,40 @@ describe('desktop receiver lifecycle', () => {
     }
   })
 
+  it('advances existing row recency through activity events without requiring a new identity', async () => {
+    vi.useFakeTimers()
+    const ctx = new Context()
+    const yesterday = 1_700_000_000_000
+    const today = yesterday + 86_400_000
+    const list = vi.fn().mockResolvedValueOnce({ items: [row('existing', yesterday)] })
+      .mockResolvedValue({ items: [row('existing', today)] })
+    ctx.reflect.provide('sessionController', { list }, undefined)
+    // DSH ignores updatedAt on /added for an existing row; /activity owns it.
+    let displayedAt = yesterday
+    const eventHost = ctx as unknown as {
+      on(event: string, listener: (id: string, time: number) => void): () => void
+    }
+    const activities: number[] = []
+    const remove = eventHost.on('api-session/activity', (id, time) => {
+      expect(id).toBe('existing')
+      activities.push(time)
+      displayedAt = Math.max(displayedAt, time)
+    })
+    const fiber = ctx.plugin({ name, inject, apply })
+    try {
+      await fiber.await()
+      await vi.advanceTimersByTimeAsync(0)
+      expect(displayedAt).toBe(yesterday)
+      await vi.advanceTimersByTimeAsync(2_000)
+      expect(displayedAt).toBe(today)
+      await vi.advanceTimersByTimeAsync(2_000)
+      expect(activities).toEqual([yesterday, today])
+    } finally {
+      await fiber.dispose()
+      remove()
+    }
+  })
+
   it('serializes slow reads and does not publish after disposal', async () => {
     vi.useFakeTimers()
     let finish!: (catalog: SessionCatalog) => void

@@ -98,12 +98,20 @@ export function apply(ctx: Context): void {
     sessionController: { list(request: Record<string, never>, signal: AbortSignal): Promise<SessionCatalog> }
     emit(event: 'api-session/added', summary: SessionSummary): void
     emit(event: 'api-session/removed', sessionId: string): void
+    emit(event: 'api-session/activity', sessionId: string, updatedAt: number): void
   }
   const dispose = startSessionListRefresh({
     read: signal => host.sessionController.list({}, signal),
     publish: notice => {
-      if (notice.type === 'added') host.emit('api-session/added', notice.summary)
-      else host.emit('api-session/removed', notice.sessionId)
+      if (notice.type === 'added') {
+        host.emit('api-session/added', notice.summary)
+        // Existing rows ignore updatedAt on /added. The activity event owns
+        // durable list recency, including grouping by today/yesterday.
+        const updatedAt = notice.summary.updatedAt
+        if (typeof updatedAt === 'number' && Number.isSafeInteger(updatedAt) && updatedAt >= 0) {
+          host.emit('api-session/activity', notice.summary.sessionId, updatedAt)
+        }
+      } else host.emit('api-session/removed', notice.sessionId)
     },
     reportFailure: () => { process.stderr.write('dsh-session-list-refresh: catalog read failed; preserving previous rows\n') },
   })

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-rc.2
+
+- Publish `api-session/activity` alongside changed summaries so existing client rows receive `updatedAt` changes for recency sorting and date grouping.
+- Add a host lifecycle regression covering an existing identity advancing across a day boundary without duplicate activity on unchanged polls.
+- Typecheck, build and seven tests cover the patch. Actual Desktop sorting/grouping verification and cold projection cache freshness remain separate checks.
+
 ## 0.1.0-rc.1
 
 - Extract the session list receiver into an independently built DSH community plugin.

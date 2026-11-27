@@ -2,14 +2,14 @@
 
 独立的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 社区插件。其他进程向当前宿主可见的会话目录写入会话后，通过 DSH 原有事件更新会话列表，不需要手动刷新页面。
 
-**当前版本是 `0.1.0-rc.1` 预发布版。** 自动检查和隔离存储复现已验证；DSH Desktop 实际窗口验收尚未完成。兼容声明固定为已检查接口的 DSH `0.2.2-rc.5`，不宣称支持其他版本。
+**当前版本是 `0.1.0-rc.2` 预发布版。** 自动检查和隔离存储复现已验证；DSH Desktop 实际窗口验收尚未完成。兼容声明固定为已检查接口的 DSH `0.2.2-rc.5`，不宣称支持其他版本。
 
 ## 安装
 
 在 DSH Desktop 侧栏打开 **插件 → 添加插件**，输入固定版本的发布归档地址：
 
 ```text
-https://github.com/axns8888/dsh-session-list-refresh/releases/download/v0.1.0-rc.1/dsh-session-list-refresh-0.1.0-rc.1.tgz
+https://github.com/axns8888/dsh-session-list-refresh/releases/download/v0.1.0-rc.2/dsh-session-list-refresh-0.1.0-rc.2.tgz
 ```
 
 安装完成后选择 **立即启用**。桌面应用拥有 profile 包管理；不要使用 `dsh plugin --profile desktop`、手改 profile 或直接调用 pnpm 绕过应用管理。
@@ -17,7 +17,7 @@ https://github.com/axns8888/dsh-session-list-refresh/releases/download/v0.1.0-rc
 普通 Web profile 可用官方 CLI 安装同一归档：
 
 ```sh
-dsh plugin --profile web add https://github.com/axns8888/dsh-session-list-refresh/releases/download/v0.1.0-rc.1/dsh-session-list-refresh-0.1.0-rc.1.tgz
+dsh plugin --profile web add https://github.com/axns8888/dsh-session-list-refresh/releases/download/v0.1.0-rc.2/dsh-session-list-refresh-0.1.0-rc.2.tgz
 ```
 
 归档随 GitHub Release 提供 SHA256 清单。不需要本机源码目录，不依赖 Multica runtime，不包含安装脚本、模型配置或凭据。npm registry 发布需要维护者配置发布身份；在 registry 发布完成前，不要使用裸 npm 包名安装。
