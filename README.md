@@ -1,21 +1,21 @@
 # dsh-session-list-refresh
 
-独立的 DeepSeek Harness 社区插件。其他进程向当前宿主可见目录写入会话后，通过宿主原有事件更新列表；RC.3 还按持久化修订重新计算变化的冷会话摘要，避免只转发陈旧缓存。
+独立的 DeepSeek Harness 社区插件。其他进程向当前宿主可见目录写入会话后，通过宿主原有事件更新列表；本版本按持久化修订重新计算变化的冷会话摘要，避免只转发陈旧缓存。
 
-**当前版本：`0.1.0-rc.3` 预发布。** 支持接口限定为 DSH `0.2.2-rc.5`。自动测试与隔离真实宿主/客户端测试不等于 Electron 实际窗口验收；安装、激活和窗口效果分别记录。
+**当前版本：`0.1.0`。** 支持接口限定为 DSH `0.2.2-rc.5`。自动测试与隔离真实宿主/客户端测试不等于 Electron 实际窗口验收；安装、激活和窗口效果分别记录。
 
 ## 安装
 
 在 DSH Desktop 侧栏打开 **插件 → 添加插件**。npm 精确版本经发布记录核验可下载后，优先输入：
 
 ```text
-dsh-session-list-refresh@0.1.0-rc.3
+dsh-session-list-refresh@0.1.0
 ```
 
-也可使用对应 GitHub prerelease 中受测预构建归档的固定地址：
+也可使用对应 GitHub Release 中受测预构建归档的固定地址：
 
 ```text
-https://github.com/axns8888/dsh-session-list-refresh/releases/download/v0.1.0-rc.3/dsh-session-list-refresh-0.1.0-rc.3.tgz
+https://github.com/axns8888/dsh-session-list-refresh/releases/download/v0.1.0/dsh-session-list-refresh-0.1.0.tgz
 ```
 
 安装后选择 **立即启用**，核对实际版本及启用状态；应用要求重启时保留活动任务并按提示处理。Electron 独占 desktop profile 包管理，不使用 CLI、手改 profile 或直接 pnpm 绕过。无需用户从源码构建。
@@ -23,10 +23,10 @@ https://github.com/axns8888/dsh-session-list-refresh/releases/download/v0.1.0-rc
 普通 Web profile 可用官方 CLI：
 
 ```sh
-dsh plugin --profile web add dsh-session-list-refresh@0.1.0-rc.3
+dsh plugin --profile web add dsh-session-list-refresh@0.1.0
 ```
 
-npm 与 GitHub Release 是独立渠道，以各自实际发布/下载结果为准。预发布默认 next，不占用 latest。归档配套 SHA256 清单，不含模型配置、凭据或安装脚本。不擅自调整 pnpm 发布时间限制。
+npm 与 GitHub Release 是独立渠道，以各自实际发布/下载结果为准。正式版本通过 npm latest 分发，便于市场普通更新检查发现。归档配套 SHA256 清单，不含模型配置、凭据或安装脚本。不擅自调整 pnpm 发布时间限制。
 
 ## 更新、停用与卸载
 
@@ -57,4 +57,4 @@ npm pack --ignore-scripts
 
 Gitee 主仓库：https://gitee.com/sdtckj/dsh-session-list-refresh 。GitHub 镜像：https://github.com/axns8888/dsh-session-list-refresh 。只做普通快进同步，不覆盖远端独有提交。维护契约见 [维护说明](docs/MAINTENANCE.zh-CN.md)。
 
-变更版本及中文更新记录后执行检查、真实宿主验证、预构建打包和白名单/哈希审计；同一归档用于 npm next 与 GitHub prerelease。核验 npm 精确版本、dist-tags、下载 integrity 和 SHA256。安装、启用、窗口验收分别实测；未通过现场验收不标记稳定版。
+变更版本及中文更新记录后执行检查、真实宿主验证、预构建打包和白名单/哈希审计；同一归档用于 npm latest 与 GitHub Release。核验 npm 精确版本、dist-tags、下载 integrity 和 SHA256。安装、启用、窗口验收分别实测；版本发布与测试、安装、运行时激活及实际窗口验收分别记账，未测项不记通过。\n
