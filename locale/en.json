@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session list refresh",
+    "description": "Keep the session list up to date when another process changes persisted sessions."
+  }
+}

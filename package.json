@@ -1,0 +1,39 @@
+{
+  "name": "dsh-session-list-refresh",
+  "version": "0.1.0-rc.1",
+  "description": "Refresh DSH session lists when another process adds, updates, or removes persisted sessions.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "author": "Niko",
+  "repository": { "type": "git", "url": "git+https://github.com/axns8888/dsh-session-list-refresh.git" },
+  "homepage": "https://github.com/axns8888/dsh-session-list-refresh#readme",
+  "bugs": { "url": "https://github.com/axns8888/dsh-session-list-refresh/issues" },
+  "keywords": ["dsh-plugin", "deepseek-harness", "session", "session-list"],
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": { "types": "./lib/index.d.ts", "default": "./lib/index.js" },
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": ["lib", "src", "cordis.patch.yml", "locale", "README.md", "CHANGELOG.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --pool=threads --maxWorkers=1 --no-file-parallelism",
+    "check": "npm run typecheck && npm test && npm run build",
+    "prepare": "npm run build",
+    "prepack": "npm run build"
+  },
+  "engines": { "node": ">=24.0.0", "dsh": "0.2.2-rc.5" },
+  "peerDependencies": { "@deepseek-ai/cordis": "~4.1.0" },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@types/node": "22.20.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.8"
+  },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "publishConfig": { "access": "public", "tag": "next", "registry": "https://registry.npmjs.org/" }
+}

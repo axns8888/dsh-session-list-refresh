@@ -1,0 +1,5 @@
+# The application's plugin manager owns selection, activation and removal.
+# This bundle adds one host receiver and never edits the DSH installation.
+- insert:
+    - id: dsh-session-list-refresh
+      name: dsh-session-list-refresh
