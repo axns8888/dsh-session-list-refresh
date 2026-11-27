@@ -56,6 +56,10 @@ npm pack --ignore-scripts
 
 Git 源安装由 `prepare` 构建，依赖 DSH 对构建脚本的明确批准。推荐用户安装已构建的 Release 归档。
 
+## 源码维护与镜像
+
+采用一个本地工作副本、两个远端：Gitee 用于日常管理，GitHub 同步相同提交和发行标签。GitHub 镜像保留市场目录关联与 CI；npm 负责版本分发。准确 Gitee 仓库地址和写权限尚未落实，不能把镜像方案说成已完成同步。配置、日常双端推送及 npm 发布认证见 [维护说明](docs/MAINTENANCE.zh-CN.md)。
+
 ## 发布流程
 
 1. 修改版本和 `CHANGELOG.md`，执行 `npm ci --ignore-scripts`、`npm run check`。
